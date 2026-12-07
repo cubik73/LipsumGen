@@ -9,11 +9,7 @@ A small VS Code extension that generates randomised Lorem Ipsum placeholder text
 
 ## Download
 
-The packaged extension is in this repository as a zipped `.vsix`:
-
-**[Download lipsumgen-0.0.1.zip](https://github.com/cubik73/LipsumGen/raw/master/lipsumgen-0.0.1.zip)**
-
-Unzip it to get `lipsumgen-0.0.1.vsix`.
+**[Download lipsumgen-0.0.1.vsix](https://github.com/cubik73/LipsumGen/raw/master/lipsumgen-0.0.1.vsix)**
 
 ## Installation
 
