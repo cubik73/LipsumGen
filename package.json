@@ -38,6 +38,7 @@
     "views": {
       "lipsumgen-sidebar": [
         {
+          "type": "webview",
           "id": "lipsumgenView",
           "name": "Lorem Ipsum Generator"
         }
