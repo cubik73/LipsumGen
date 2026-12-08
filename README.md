@@ -1,5 +1,7 @@
 # LipsumGen
 
+[![CI](https://github.com/cubik73/LipsumGen/actions/workflows/ci.yml/badge.svg)](https://github.com/cubik73/LipsumGen/actions/workflows/ci.yml)
+
 A small VS Code extension that generates randomised Lorem Ipsum placeholder text.
 
 ## Features
@@ -9,7 +11,7 @@ A small VS Code extension that generates randomised Lorem Ipsum placeholder text
 
 ## Download
 
-**[Download lipsumgen-0.0.1.vsix](https://github.com/cubik73/LipsumGen/raw/master/lipsumgen-0.0.1.vsix)**
+Download the latest `lipsumgen-<version>.vsix` from the **[Releases page](https://github.com/cubik73/LipsumGen/releases/latest)**.
 
 ## Installation
 
@@ -17,13 +19,13 @@ Requires VS Code 1.109.0 or later.
 
 1. In VS Code, open the Command Palette (`Ctrl+Shift+P`, or `Cmd+Shift+P` on macOS).
 2. Run **Extensions: Install from VSIX...**.
-3. Select `lipsumgen-0.0.1.vsix`.
+3. Select the downloaded `.vsix` file.
 4. Reload VS Code if prompted.
 
 Or from a terminal:
 
 ```sh
-code --install-extension lipsumgen-0.0.1.vsix
+code --install-extension lipsumgen-<version>.vsix
 ```
 
 ## Usage
@@ -41,6 +43,14 @@ npx @vscode/vsce package
 ```
 
 This produces `lipsumgen-<version>.vsix` in the project root. To run it in a development host instead, open the folder in VS Code and press `F5`.
+
+Every push to `master` and every pull request is built by the [CI workflow](https://github.com/cubik73/LipsumGen/actions/workflows/ci.yml); the built `.vsix` is attached to each run as the `lipsumgen-vsix` artifact.
+
+## Releasing
+
+Run the **[Release workflow](https://github.com/cubik73/LipsumGen/actions/workflows/release.yml)** (Actions → Release → Run workflow) and choose `patch`, `minor` or `major`. It bumps the version, tags the commit, builds the `.vsix` and publishes it as a GitHub Release.
+
+To release from your own machine instead, run `npm run release` (patch bump; requires an authenticated `gh` CLI).
 
 ## Extension Settings
 

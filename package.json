@@ -3,12 +3,13 @@
   "displayName": "LipsumGen",
   "description": "Generate and render randomised Lorem Ipsum content in VS Code.",
   "version": "0.0.1",
+  "license": "MIT",
   "engines": {
     "vscode": "^1.109.0"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/lipsumgen.git"
+    "url": "https://github.com/cubik73/LipsumGen.git"
   },
   "categories": [
     "Other"
@@ -40,7 +41,8 @@
         {
           "type": "webview",
           "id": "lipsumgenView",
-          "name": "Lorem Ipsum Generator"
+          "name": "Lorem Ipsum Generator",
+          "icon": "media/lipsum.svg"
         }
       ]
     }
@@ -54,6 +56,11 @@
     "watch-tests": "tsc -p . -w --outDir out",
     "pretest": "npm run compile-tests && npm run compile && npm run lint",
     "lint": "eslint src",
+    "test:scripts": "node --test scripts/changelog.test.mjs",
+    "release": "npm version patch",
+    "preversion": "node scripts/changelog.mjs --check",
+    "version": "node scripts/changelog.mjs && git add CHANGELOG.md",
+    "postversion": "v=$(node -p \"require('./package.json').version\") && npx @vscode/vsce package && git push --follow-tags && gh release create v$v lipsumgen-$v.vsix --title \"LipsumGen v$v\" --generate-notes",
     "test": "vscode-test"
   },
   "devDependencies": {

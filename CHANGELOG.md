@@ -1,9 +1,37 @@
-# Change Log
+<!-- markdownlint-configure-file { "MD024": { "siblings_only": true } } -->
+# Changelog
 
-All notable changes to the "lipsumify" extension will be documented in this file.
+All notable changes to the LipsumGen extension are documented in this file.
 
-Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-- Initial release
+### Added
+
+- New monochrome Activity Bar icon that follows the VS Code theme.
+- CI workflow that lints and builds the `.vsix` on every push to `master` and every pull request.
+- Release workflow and `npm run release` script that bump the version, tag it and publish the `.vsix` as a GitHub Release.
+- Releasing moves the `[Unreleased]` changelog entries under the new version and date, and refuses to release if there are none.
+
+### Changed
+
+- Sidebar panel uses VS Code theme colours, fonts and button styles, so text is readable in dark themes.
+- README rewritten with download, install, usage, build and release instructions.
+- Downloads now come from GitHub Releases instead of a file committed to the repository.
+
+### Fixed
+
+- Sidebar panel showed "There is no data provider registered" instead of the generator (view was not declared as a webview).
+- Package name in `package-lock.json` and repository URL in `package.json`.
+- LICENSE now names the copyright holder, and `package.json` declares the MIT license.
+
+## [0.0.1] - 2026-02-20
+
+### Added
+
+- `Generate Lorem Ipsum` command: inserts two paragraphs of random Lorem Ipsum at the cursor.
+- LipsumGen sidebar panel with a button to generate Lorem Ipsum.
+
+[Unreleased]: https://github.com/cubik73/LipsumGen/compare/695de5b...HEAD
+[0.0.1]: https://github.com/cubik73/LipsumGen/commit/695de5b
