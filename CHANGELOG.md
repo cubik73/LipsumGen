@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-08
+
 ### Added
 
 - New monochrome Activity Bar icon that follows the VS Code theme.
@@ -33,5 +35,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `Generate Lorem Ipsum` command: inserts two paragraphs of random Lorem Ipsum at the cursor.
 - LipsumGen sidebar panel with a button to generate Lorem Ipsum.
 
-[Unreleased]: https://github.com/cubik73/LipsumGen/compare/695de5b...HEAD
+[Unreleased]: https://github.com/cubik73/LipsumGen/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/cubik73/LipsumGen/compare/695de5b...v0.1.0
 [0.0.1]: https://github.com/cubik73/LipsumGen/commit/695de5b

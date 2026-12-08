@@ -2,7 +2,7 @@
   "name": "lipsumgen",
   "displayName": "LipsumGen",
   "description": "Generate and render randomised Lorem Ipsum content in VS Code.",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "license": "MIT",
   "engines": {
     "vscode": "^1.109.0"
