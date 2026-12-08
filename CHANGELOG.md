@@ -17,7 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - Sidebar panel uses VS Code theme colours, fonts and button styles, so text is readable in dark themes.
-- README rewritten with download, install, usage, build and release instructions.
+- README rewritten with download, install, usage, build and release instructions, and a Feedback section: issues are welcome, pull requests are not accepted.
 - Downloads now come from GitHub Releases instead of a file committed to the repository.
 
 ### Fixed

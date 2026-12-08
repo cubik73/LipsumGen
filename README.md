@@ -58,9 +58,13 @@ This extension does not contribute any settings.
 
 ## Release Notes
 
-### 0.0.1
+See [CHANGELOG.md](CHANGELOG.md).
 
-Initial release: command and sidebar panel for random Lorem Ipsum generation.
+## Feedback
+
+Bug reports, feedback and suggestions are welcome: please [open an issue](https://github.com/cubik73/LipsumGen/issues).
+
+This project does not accept pull requests. You're free to fork it and make your own changes under the [MIT License](LICENSE).
 
 ## License
 
