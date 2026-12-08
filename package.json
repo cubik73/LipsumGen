@@ -27,6 +27,58 @@
         "title": "Generate Lorem Ipsum"
       }
     ],
+    "configuration": {
+      "title": "LipsumGen",
+      "properties": {
+        "lipsumgen.paragraphs": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Number of paragraphs to generate."
+        },
+        "lipsumgen.sentencesPerParagraph": {
+          "type": "integer",
+          "default": 5,
+          "minimum": 1,
+          "maximum": 50,
+          "description": "Number of sentences in each paragraph."
+        },
+        "lipsumgen.minWordsPerSentence": {
+          "type": "integer",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Minimum number of words in a sentence."
+        },
+        "lipsumgen.maxWordsPerSentence": {
+          "type": "integer",
+          "default": 15,
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Maximum number of words in a sentence. Values below the minimum are treated as the minimum."
+        },
+        "lipsumgen.wordCount": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 100000,
+          "description": "Generate exactly this many words, ignoring the paragraph count. 0 turns this off."
+        },
+        "lipsumgen.characterLimit": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1000000,
+          "description": "Trim the text to at most this many characters, ending on a whole word. 0 turns this off."
+        },
+        "lipsumgen.startWithLorem": {
+          "type": "boolean",
+          "default": true,
+          "description": "Start the text with \"Lorem ipsum dolor sit amet, consectetur adipiscing elit\"."
+        }
+      }
+    },
     "viewsContainers": {
       "activitybar": [
         {

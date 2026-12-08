@@ -31,7 +31,7 @@ code --install-extension lipsumgen-<version>.vsix
 ## Usage
 
 1. Place the cursor in an editor, open the Command Palette and run **Generate Lorem Ipsum**.
-2. Or open the **LipsumGen** sidebar from the Activity Bar and click **Generate Lorem Ipsum**.
+2. Or open the **LipsumGen** sidebar from the Activity Bar and click **Generate Lorem Ipsum**, then **Copy** to put the text on the clipboard.
 
 ## Building from source
 
@@ -54,7 +54,17 @@ To release from your own machine instead, run `npm run release` (patch bump; req
 
 ## Extension Settings
 
-This extension does not contribute any settings.
+Change these under **Settings → Extensions → LipsumGen**. Both the command and the sidebar use them.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| `lipsumgen.paragraphs` | `2` | Number of paragraphs to generate. |
+| `lipsumgen.sentencesPerParagraph` | `5` | Number of sentences in each paragraph. |
+| `lipsumgen.minWordsPerSentence` | `8` | Minimum number of words in a sentence. |
+| `lipsumgen.maxWordsPerSentence` | `15` | Maximum number of words in a sentence. |
+| `lipsumgen.wordCount` | `0` | Generate exactly this many words, ignoring the paragraph count. `0` turns this off. |
+| `lipsumgen.characterLimit` | `0` | Trim the text to at most this many characters, ending on a whole word. `0` turns this off. |
+| `lipsumgen.startWithLorem` | `true` | Start with "Lorem ipsum dolor sit amet, consectetur adipiscing elit". |
 
 ## Release Notes
 

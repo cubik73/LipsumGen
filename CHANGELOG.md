@@ -7,6 +7,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Settings for the number of paragraphs, sentences per paragraph, and minimum and maximum words per sentence.
+- Copy button in the sidebar that copies the generated text to the clipboard.
+- `wordCount` setting to generate an exact number of words.
+- `characterLimit` setting to keep the text within a character limit, ending on a whole word.
+- `startWithLorem` setting, on by default, so the text opens with "Lorem ipsum dolor sit amet, consectetur adipiscing elit".
+
 ## [0.1.0] - 2026-12-08
 
 ### Added
