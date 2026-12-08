@@ -68,6 +68,7 @@ Change these under **Settings → Extensions → LipsumGen**. Both the command a
 | `lipsumgen.maxWordsPerSentence` | `15` | Maximum number of words in a sentence. |
 | `lipsumgen.wordCount` | `0` | Generate exactly this many words, ignoring the paragraph count. `0` turns this off. |
 | `lipsumgen.characterLimit` | `0` | Trim the text to at most this many characters, ending on a whole word. `0` turns this off. |
+| `lipsumgen.outputFormat` | `plain` | `plain`, `markdown` (headlines become `##` headings) or `html` (`<p>`, `<h2>`, `<ul>`/`<li>`). |
 | `lipsumgen.listItems` | `5` | Number of items in a generated list. |
 | `lipsumgen.startWithLorem` | `true` | Start with "Lorem ipsum dolor sit amet, consectetur adipiscing elit". |
 

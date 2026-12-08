@@ -122,8 +122,27 @@ const GENERATORS = {
     headline: () => generateHeadline(),
     list: () => generateList(vscode.workspace.getConfiguration('lipsumgen').get('listItems', 5)),
 };
-type Kind = keyof typeof GENERATORS;
-const generate = (kind: Kind) => GENERATORS[kind]();
+export type Kind = keyof typeof GENERATORS;
+const generate = (kind: Kind) =>
+    formatOutput(kind, GENERATORS[kind](), vscode.workspace.getConfiguration('lipsumgen').get('outputFormat', 'plain'));
+
+/** Wraps generated plain text as Markdown or HTML. Unknown formats fall back to plain text. */
+export function formatOutput(kind: Kind, text: string, format: string): string {
+    // No escaping needed: the generated text is only Latin words and punctuation.
+    if (format === 'html') {
+        if (kind === 'headline') {
+            return `<h2>${text}</h2>`;
+        }
+        if (kind === 'list') {
+            return ['<ul>', ...text.split('\n').map(line => `  <li>${line.replace(/^- /, '')}</li>`), '</ul>'].join('\n');
+        }
+        return text.split('\n\n').map(paragraph => `<p>${paragraph}</p>`).join('\n');
+    }
+    if (format === 'markdown' && kind === 'headline') {
+        return `## ${text}`;
+    }
+    return text;
+}
 
 const COMMANDS: Record<string, Kind> = {
     'lipsumgen.generateLoremIpsum': 'text',

@@ -1,5 +1,5 @@
 import * as assert from 'assert';
-import { generateHeadline, generateList, generateLoremIpsum, LoremOptions } from '../extension';
+import { formatOutput, generateHeadline, generateList, generateLoremIpsum, LoremOptions } from '../extension';
 
 const defaults: LoremOptions = {
 	paragraphs: 2, sentencesPerParagraph: 5, minWordsPerSentence: 8, maxWordsPerSentence: 15,
@@ -70,5 +70,32 @@ suite('generateList', () => {
 
 	test('clamps an invalid item count', () => {
 		assert.strictEqual(generateList(0).split('\n').length, 1);
+	});
+});
+
+suite('formatOutput', () => {
+	const text = 'Lorem ipsum dolor.\n\nSit amet elit.';
+	const list = '- Lorem ipsum\n- Dolor sit';
+
+	test('leaves plain text unchanged', () => {
+		assert.strictEqual(formatOutput('text', text, 'plain'), text);
+		assert.strictEqual(formatOutput('headline', 'Lorem Ipsum', 'plain'), 'Lorem Ipsum');
+		assert.strictEqual(formatOutput('list', list, 'plain'), list);
+	});
+
+	test('makes Markdown headings and keeps bullets', () => {
+		assert.strictEqual(formatOutput('text', text, 'markdown'), text);
+		assert.strictEqual(formatOutput('headline', 'Lorem Ipsum', 'markdown'), '## Lorem Ipsum');
+		assert.strictEqual(formatOutput('list', list, 'markdown'), list);
+	});
+
+	test('wraps HTML in p, h2 and ul/li tags', () => {
+		assert.strictEqual(formatOutput('text', text, 'html'), '<p>Lorem ipsum dolor.</p>\n<p>Sit amet elit.</p>');
+		assert.strictEqual(formatOutput('headline', 'Lorem Ipsum', 'html'), '<h2>Lorem Ipsum</h2>');
+		assert.strictEqual(formatOutput('list', list, 'html'), '<ul>\n  <li>Lorem ipsum</li>\n  <li>Dolor sit</li>\n</ul>');
+	});
+
+	test('falls back to plain text for an unknown format', () => {
+		assert.strictEqual(formatOutput('headline', 'Lorem Ipsum', 'xml'), 'Lorem Ipsum');
 	});
 });

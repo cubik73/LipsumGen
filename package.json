@@ -82,6 +82,17 @@
           "maximum": 1000000,
           "description": "Trim the text to at most this many characters, ending on a whole word. 0 turns this off."
         },
+        "lipsumgen.outputFormat": {
+          "type": "string",
+          "default": "plain",
+          "enum": ["plain", "markdown", "html"],
+          "enumDescriptions": [
+            "Plain text. Lists use \"- \" bullets.",
+            "Markdown. Headlines are \"## \" headings and lists use \"- \" bullets.",
+            "HTML. Paragraphs use <p>, headlines <h2> and lists <ul>/<li>."
+          ],
+          "description": "Format of the generated text."
+        },
         "lipsumgen.listItems": {
           "type": "integer",
           "default": 5,
