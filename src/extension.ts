@@ -115,7 +115,9 @@ function generateLoremIpsum(paragraphs: number, sentencesPerParagraph: number): 
     function randomSentence() {
         const len = Math.floor(Math.random() * 8) + 8; // 8-15 words
         let s = [];
-        for (let i = 0; i < len; i++) s.push(randomWord());
+        for (let i = 0; i < len; i++) {
+            s.push(randomWord());
+        }
         let sentence = s.join(' ');
         return sentence.charAt(0).toUpperCase() + sentence.slice(1) + '.';
     }
