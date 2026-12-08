@@ -1,5 +1,5 @@
 import * as assert from 'assert';
-import { generateLoremIpsum, LoremOptions } from '../extension';
+import { generateHeadline, generateList, generateLoremIpsum, LoremOptions } from '../extension';
 
 const defaults: LoremOptions = {
 	paragraphs: 2, sentencesPerParagraph: 5, minWordsPerSentence: 8, maxWordsPerSentence: 15,
@@ -48,5 +48,27 @@ suite('generateLoremIpsum', () => {
 		assert.ok(generate({ startWithLorem: true }).startsWith('Lorem ipsum dolor sit amet, consectetur adipiscing elit'));
 		assert.strictEqual(generate({ startWithLorem: true, wordCount: 5 }), 'Lorem ipsum dolor sit amet.');
 		assert.strictEqual(generate({ startWithLorem: true, wordCount: 2 }), 'Lorem ipsum.');
+	});
+});
+
+suite('generateHeadline', () => {
+	test('is 3–7 title-case words with no full stop', () => {
+		for (let i = 0; i < 50; i++) {
+			const words = generateHeadline().split(' ');
+			assert.ok(words.length >= 3 && words.length <= 7, `${words.length} words`);
+			assert.ok(words.every(w => /^[A-Z][a-z]*$/.test(w)), words.join(' '));
+		}
+	});
+});
+
+suite('generateList', () => {
+	test('has one Markdown bullet per item', () => {
+		const lines = generateList(4).split('\n');
+		assert.strictEqual(lines.length, 4);
+		assert.ok(lines.every(line => /^- [A-Z][a-z]*( [a-z]+){2,7}$/.test(line)), lines.join('\n'));
+	});
+
+	test('clamps an invalid item count', () => {
+		assert.strictEqual(generateList(0).split('\n').length, 1);
 	});
 });

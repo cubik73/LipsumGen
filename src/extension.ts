@@ -11,18 +11,20 @@ export function activate(context: vscode.ExtensionContext) {
         vscode.window.showInformationMessage('Hello World from LipsumGen!');
     });
 
-    const loremIpsumDisposable = vscode.commands.registerCommand('lipsumgen.generateLoremIpsum', async () => {
-        const lorem = generateLoremIpsum(getOptions());
-        const editor = vscode.window.activeTextEditor;
-        if (editor) {
-            editor.edit(editBuilder => {
-                editBuilder.insert(editor.selection.active, lorem);
-            });
-            vscode.window.showInformationMessage('Inserted Lorem Ipsum!');
-        } else {
-            vscode.window.showInformationMessage(lorem);
-        }
-    });
+    const commandDisposables = Object.entries(COMMANDS).map(([command, kind]) =>
+        vscode.commands.registerCommand(command, async () => {
+            const lorem = generate(kind);
+            const editor = vscode.window.activeTextEditor;
+            if (editor) {
+                editor.edit(editBuilder => {
+                    editBuilder.insert(editor.selection.active, lorem);
+                });
+                vscode.window.showInformationMessage('Inserted Lorem Ipsum!');
+            } else {
+                vscode.window.showInformationMessage(lorem);
+            }
+        })
+    );
 
     class LipsumGenSidebarProvider implements vscode.WebviewViewProvider {
         public static readonly viewType = 'lipsumgenView';
@@ -38,8 +40,8 @@ export function activate(context: vscode.ExtensionContext) {
             webviewView.webview.html = this.getHtmlForWebview();
             webviewView.webview.onDidReceiveMessage(
                 message => {
-                    if (message.command === 'generate') {
-                        const lorem = generateLoremIpsum(getOptions());
+                    if (message.command === 'generate' && Object.hasOwn(GENERATORS, message.kind)) {
+                        const lorem = generate(message.kind);
                         webviewView.webview.postMessage({ command: 'setLorem', text: lorem });
                     } else if (message.command === 'copy') {
                         vscode.env.clipboard.writeText(message.text).then(
@@ -65,8 +67,8 @@ export function activate(context: vscode.ExtensionContext) {
                     button { margin-bottom: 1em; padding: 4px 12px; border: none; border-radius: 2px; cursor: pointer;
                         color: var(--vscode-button-foreground); background: var(--vscode-button-background); font-family: inherit; }
                     button:hover { background: var(--vscode-button-hoverBackground); }
-                    #copy { color: var(--vscode-button-secondaryForeground); background: var(--vscode-button-secondaryBackground); }
-                    #copy:hover { background: var(--vscode-button-secondaryHoverBackground); }
+                    .secondary, #copy { color: var(--vscode-button-secondaryForeground); background: var(--vscode-button-secondaryBackground); }
+                    .secondary:hover, #copy:hover { background: var(--vscode-button-secondaryHoverBackground); }
                     #copy[hidden] { display: none; }
                     button:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: 2px; }
                     #lorem { white-space: pre-line; color: var(--vscode-editor-foreground); background: var(--vscode-textCodeBlock-background);
@@ -75,14 +77,18 @@ export function activate(context: vscode.ExtensionContext) {
                 </style>
             </head>
             <body>
-                <button id="generate">Generate Lorem Ipsum</button>
+                <button data-kind="text">Generate Lorem Ipsum</button>
+                <button class="secondary" data-kind="headline">Headline</button>
+                <button class="secondary" data-kind="list">List</button>
                 <button id="copy" hidden>Copy</button>
                 <div id="lorem"></div>
                 <script>
                     const vscode = acquireVsCodeApi();
-                    document.getElementById('generate').addEventListener('click', () => {
-                        vscode.postMessage({ command: 'generate' });
-                    });
+                    for (const button of document.querySelectorAll('[data-kind]')) {
+                        button.addEventListener('click', () => {
+                            vscode.postMessage({ command: 'generate', kind: button.dataset.kind });
+                        });
+                    }
                     document.getElementById('copy').addEventListener('click', () => {
                         vscode.postMessage({ command: 'copy', text: document.getElementById('lorem').textContent });
                     });
@@ -108,8 +114,22 @@ export function activate(context: vscode.ExtensionContext) {
         )
     );
 
-    context.subscriptions.push(disposable, loremIpsumDisposable);
+    context.subscriptions.push(disposable, ...commandDisposables);
 }
+
+const GENERATORS = {
+    text: () => generateLoremIpsum(getOptions()),
+    headline: () => generateHeadline(),
+    list: () => generateList(vscode.workspace.getConfiguration('lipsumgen').get('listItems', 5)),
+};
+type Kind = keyof typeof GENERATORS;
+const generate = (kind: Kind) => GENERATORS[kind]();
+
+const COMMANDS: Record<string, Kind> = {
+    'lipsumgen.generateLoremIpsum': 'text',
+    'lipsumgen.generateHeadline': 'headline',
+    'lipsumgen.generateList': 'list',
+};
 
 export interface LoremOptions {
     paragraphs: number;
@@ -155,6 +175,20 @@ const WORDS = [
     'eu', 'fugiat', 'nulla', 'pariatur', 'excepteur', 'sint', 'occaecat', 'cupidatat', 'non',
     'proident', 'sunt', 'in', 'culpa', 'qui', 'officia', 'deserunt', 'mollit', 'anim', 'id', 'est', 'laborum'
 ];
+const randomWords = (n: number) => Array.from({ length: n }, () => WORDS[Math.floor(Math.random() * WORDS.length)]);
+const between = (min: number, max: number) => min + Math.floor(Math.random() * (max - min + 1));
+const capitalise = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
+
+/** A 3–7 word title-case headline with no full stop. */
+export function generateHeadline(): string {
+    return randomWords(between(3, 7)).map(capitalise).join(' ');
+}
+
+/** A Markdown bullet list of short items. */
+export function generateList(items: number): string {
+    return Array.from({ length: count(items, 5) }, () => '- ' + capitalise(randomWords(between(3, 8)).join(' '))).join('\n');
+}
+
 const OPENING = ['lorem', 'ipsum', 'dolor', 'sit', 'amet,', 'consectetur', 'adipiscing', 'elit'];
 
 export function generateLoremIpsum(options: LoremOptions): string {
@@ -168,11 +202,11 @@ export function generateLoremIpsum(options: LoremOptions): string {
     const sentences: string[][] = [];
     let total = 0;
     while (sentences.length < sentenceCount && total < (wordCount || Infinity)) {
-        let len = minWords + Math.floor(Math.random() * (maxWords - minWords + 1));
+        let len = between(minWords, maxWords);
         if (wordCount) {
             len = Math.min(len, wordCount - total);
         }
-        sentences.push(Array.from({ length: len }, () => WORDS[Math.floor(Math.random() * WORDS.length)]));
+        sentences.push(randomWords(len));
         total += len;
     }
 
@@ -187,7 +221,7 @@ export function generateLoremIpsum(options: LoremOptions): string {
     for (let i = 0; i < sentences.length; i += sentencesPerParagraph) {
         result.push(sentences.slice(i, i + sentencesPerParagraph).map(words => {
             const sentence = words.join(' ');
-            return sentence.charAt(0).toUpperCase() + sentence.slice(1) + '.';
+            return capitalise(sentence) + '.';
         }).join(' '));
     }
     const text = result.join('\n\n');

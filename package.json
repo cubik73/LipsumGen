@@ -25,6 +25,14 @@
       {
         "command": "lipsumgen.generateLoremIpsum",
         "title": "Generate Lorem Ipsum"
+      },
+      {
+        "command": "lipsumgen.generateHeadline",
+        "title": "Generate Lorem Ipsum Headline"
+      },
+      {
+        "command": "lipsumgen.generateList",
+        "title": "Generate Lorem Ipsum List"
       }
     ],
     "configuration": {
@@ -71,6 +79,13 @@
           "minimum": 0,
           "maximum": 1000000,
           "description": "Trim the text to at most this many characters, ending on a whole word. 0 turns this off."
+        },
+        "lipsumgen.listItems": {
+          "type": "integer",
+          "default": 5,
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Number of items in a generated list."
         },
         "lipsumgen.startWithLorem": {
           "type": "boolean",

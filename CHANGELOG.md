@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Generate Lorem Ipsum Headline** command and sidebar button: a 3–7 word title-case headline.
+- **Generate Lorem Ipsum List** command and sidebar button: a Markdown bullet list, with a `listItems` setting for its length.
+
 ## [0.2.0] - 2026-12-08
 
 ### Added

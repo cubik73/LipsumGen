@@ -31,7 +31,8 @@ code --install-extension lipsumgen-<version>.vsix
 ## Usage
 
 1. Place the cursor in an editor, open the Command Palette and run **Generate Lorem Ipsum**.
-2. Or open the **LipsumGen** sidebar from the Activity Bar and click **Generate Lorem Ipsum**, then **Copy** to put the text on the clipboard.
+2. For a headline or a bullet list, run **Generate Lorem Ipsum Headline** or **Generate Lorem Ipsum List**.
+3. Or open the **LipsumGen** sidebar from the Activity Bar, click **Generate Lorem Ipsum**, **Headline** or **List**, then **Copy** to put the text on the clipboard.
 
 ## Building from source
 
@@ -64,6 +65,7 @@ Change these under **Settings → Extensions → LipsumGen**. Both the command a
 | `lipsumgen.maxWordsPerSentence` | `15` | Maximum number of words in a sentence. |
 | `lipsumgen.wordCount` | `0` | Generate exactly this many words, ignoring the paragraph count. `0` turns this off. |
 | `lipsumgen.characterLimit` | `0` | Trim the text to at most this many characters, ending on a whole word. `0` turns this off. |
+| `lipsumgen.listItems` | `5` | Number of items in a generated list. |
 | `lipsumgen.startWithLorem` | `true` | Start with "Lorem ipsum dolor sit amet, consectetur adipiscing elit". |
 
 ## Release Notes
