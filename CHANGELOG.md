@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-08
+
 ### Added
 
 - Published to the Visual Studio Marketplace as `RobertWood.lipsumgen`, so installs from the Marketplace update automatically.
@@ -56,7 +58,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `Generate Lorem Ipsum` command: inserts two paragraphs of random Lorem Ipsum at the cursor.
 - LipsumGen sidebar panel with a button to generate Lorem Ipsum.
 
-[Unreleased]: https://github.com/cubik73/LipsumGen/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/cubik73/LipsumGen/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/cubik73/LipsumGen/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/cubik73/LipsumGen/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/cubik73/LipsumGen/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/cubik73/LipsumGen/compare/695de5b...v0.1.0
