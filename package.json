@@ -4,7 +4,7 @@
   "publisher": "RobertWood",
   "icon": "media/icon.png",
   "description": "Generate and render randomised Lorem Ipsum content in VS Code.",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "license": "MIT",
   "engines": {
     "vscode": "^1.109.0"
@@ -85,7 +85,11 @@
         "lipsumgen.outputFormat": {
           "type": "string",
           "default": "plain",
-          "enum": ["plain", "markdown", "html"],
+          "enum": [
+            "plain",
+            "markdown",
+            "html"
+          ],
           "enumDescriptions": [
             "Plain text. Lists use \"- \" bullets.",
             "Markdown. Headlines are \"## \" headings and lists use \"- \" bullets.",
