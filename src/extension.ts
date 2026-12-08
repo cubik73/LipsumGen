@@ -57,9 +57,14 @@ export function activate(context: vscode.ExtensionContext) {
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
                 <title>LipsumGen</title>
                 <style>
-                    body { font-family: Arial, sans-serif; padding: 1em; }
-                    button { margin-bottom: 1em; }
-                    #lorem { white-space: pre-line; background: #f4f4f4; padding: 1em; border-radius: 6px; }
+                    body { font-family: var(--vscode-font-family); font-size: var(--vscode-font-size); color: var(--vscode-foreground); padding: 1em; }
+                    button { margin-bottom: 1em; padding: 4px 12px; border: none; border-radius: 2px; cursor: pointer;
+                        color: var(--vscode-button-foreground); background: var(--vscode-button-background); font-family: inherit; }
+                    button:hover { background: var(--vscode-button-hoverBackground); }
+                    button:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: 2px; }
+                    #lorem { white-space: pre-line; color: var(--vscode-editor-foreground); background: var(--vscode-textCodeBlock-background);
+                        padding: 1em; border-radius: 6px; }
+                    #lorem:empty { display: none; }
                 </style>
             </head>
             <body>
