@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Icon for the Visual Studio Marketplace listing and the Extensions view.
+
 ## [0.4.0] - 2026-12-08
 
 ### Added
