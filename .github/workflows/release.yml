@@ -11,6 +11,8 @@ on:
 
 permissions:
   contents: write
+  # Marketplace Trusted Publishing: GitHub OIDC token instead of a stored PAT
+  id-token: write
 
 jobs:
   release:
@@ -31,3 +33,5 @@ jobs:
         env:
           BUMP: ${{ inputs.bump }}
           GH_TOKEN: ${{ github.token }}
+      # Publish the same vsix that was attached to the GitHub Release
+      - run: npx @vscode/vsce publish --oidc --packagePath lipsumgen-*.vsix

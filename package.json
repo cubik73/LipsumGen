@@ -1,6 +1,7 @@
 {
   "name": "lipsumgen",
   "displayName": "LipsumGen",
+  "publisher": "RobertWood",
   "description": "Generate and render randomised Lorem Ipsum content in VS Code.",
   "version": "0.3.0",
   "license": "MIT",

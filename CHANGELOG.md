@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Published to the Visual Studio Marketplace as `RobertWood.lipsumgen`, so installs from the Marketplace update automatically.
+
 ## [0.3.0] - 2026-12-08
 
 ### Added
